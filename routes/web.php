@@ -32,6 +32,7 @@ use App\Http\Controllers\ViewController;
 use App\Http\Controllers\GrantApplicationController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\MaxAccountLinkController;
+use App\Http\Controllers\SettingsController;
 
 Route::get('/', [PagesController::class, 'main'])->name("main");
 Route::get('/course/{id}', [PagesController::class, 'coursePage'])->name("course");
@@ -396,6 +397,13 @@ Route::middleware('auth')->get('/profile', function () {
         default => abort(403),
     };
 })->name('profile');
+
+// Account settings (all roles): change login (e-mail) and password
+Route::middleware('auth')->group(function () {
+    Route::get('/settings', [SettingsController::class, 'show'])->name('settings');
+    Route::put('/settings/email', [SettingsController::class, 'updateEmail'])->name('settings.email');
+    Route::put('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password');
+});
 
 // MAX Link
 Route::middleware('auth')

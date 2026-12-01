@@ -20,8 +20,13 @@
             <ul class="space-y-3 text-sm text-gray-700">
                 <a href="{{ route('profile') }}">
                     <li class="flex items-center space-x-2 cursor-pointer hover:text-primary">
-                        <x-lucide-settings class="w-5" />
-                        <span>Настройки</span>
+                        @if (Auth::user()->role === 'youth')
+                            <x-lucide-user-circle class="w-5" />
+                            <span>Профиль</span>
+                        @else
+                            <x-lucide-layout-dashboard class="w-5" />
+                            <span>Управление</span>
+                        @endif
                     </li>
                 </a>
                 <li class="flex items-center space-x-2 cursor-pointer hover:text-primary">

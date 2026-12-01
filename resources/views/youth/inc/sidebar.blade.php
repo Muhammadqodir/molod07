@@ -7,7 +7,7 @@
     <x-sidebar-link icon="calendar" label="Мероприятия" route="youth.events" />
     <x-sidebar-link icon="briefcase" label="Вакансии" route="youth.vacancies" />
     <hr class="my-2">
-    <x-sidebar-link icon="settings" label="Настройки" />
+    <x-sidebar-link route="settings" icon="settings" label="Настройки" />
     {{-- <x-sidebar-link icon="bell" label="Уведомления" /> --}}
     <x-sidebar-link icon="help-circle" label="Поддержка" />
 </x-sidebar>
