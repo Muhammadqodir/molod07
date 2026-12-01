@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'minmol' => [
+    'link_callback_url' => env('MINMOL_LINK_CALLBACK_URL'),
+    'link_secret' => env('MINMOL_LINK_SECRET'),
+    'bot_url' => env('MINMOL_BOT_URL'),
+    ],
+
 ];
