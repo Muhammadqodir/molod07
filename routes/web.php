@@ -31,6 +31,7 @@ use App\Http\Controllers\LikeController;
 use App\Http\Controllers\ViewController;
 use App\Http\Controllers\GrantApplicationController;
 use App\Http\Controllers\FeedbackController;
+use App\Http\Controllers\MaxAccountLinkController;
 
 Route::get('/', [PagesController::class, 'main'])->name("main");
 Route::get('/course/{id}', [PagesController::class, 'coursePage'])->name("course");
@@ -394,3 +395,8 @@ Route::middleware('auth')->get('/profile', function () {
         default => abort(403),
     };
 })->name('profile');
+
+// MAX Link
+Route::middleware('auth')
+    ->get('/max/link', [MaxAccountLinkController::class, 'link'])
+    ->name('max.account.link');
