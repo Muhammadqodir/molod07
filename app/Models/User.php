@@ -94,4 +94,9 @@ class User extends Authenticatable
     {
         return sprintf('%06d', $this->id);
     }
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new \App\Notifications\ResetPasswordNotification($token));
+    }
 }

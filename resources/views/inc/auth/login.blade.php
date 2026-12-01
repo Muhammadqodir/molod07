@@ -21,7 +21,7 @@
             <x-input name="email" type="text" label="E-mail или ID" placeholder="Укажите e-mail или ID" />
             <x-input name="password" type="password" label="Пароль" placeholder="Введите пароль" />
             <div class="flex flex-row items-center justify-between gap-2 mt-5">
-                <a href="{{ route('youth.reg') }}" class="text-primary text-sm hover:underline">Забыли пароль?</a>
+                <a href="{{ route('password.request') }}" class="text-primary text-sm hover:underline">Забыли пароль?</a>
                 <x-checkbox label="Запомнить меня" name="remember" />
             </div>
             <x-button type="submit" class="w-full mt-5">Войти</x-button>
@@ -30,14 +30,4 @@
     </div>
 </div>
 
-@if ($errors->any())
-    <div x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 5000)"
-        class="fixed top-6 right-6 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
-        <strong>Ошибка!</strong>
-        <ul class="text-sm mt-1 list-disc list-inside">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+@include('inc.auth.flash')
