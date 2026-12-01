@@ -5,6 +5,11 @@
 @section('content')
     <div class="flex items-center justify-between mb-4">
         <h1 class="text-3xl">Пользователи</h1>
+        <a href="{{ route('admin.manage.youth.export', request()->only('q')) }}"
+            class="inline-flex items-center justify-center h-10 gap-2 px-3 text-[16px] rounded-xl transition border-2 border-[#1E44A3] text-primary hover:bg-[#1E44A3]/10">
+            <x-lucide-download class="w-5 h-5" />
+            Скачать Excel
+        </a>
     </div>
 
     <form method="GET" action="{{ route('admin.manage.youth') }}" class="mb-6">

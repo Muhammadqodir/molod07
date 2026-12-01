@@ -173,6 +173,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     //Youth
     Route::get('admin/manage/youth', [YouthController::class, 'show'])->name('admin.manage.youth');
+    Route::get('admin/manage/youth/export', [YouthController::class, 'export'])->name('admin.manage.youth.export');
     Route::post('admin/manage/youth/remove', [YouthController::class, 'remove'])->name('admin.manage.youth.remove');
     Route::post('admin/manage/youth/block', [YouthController::class, 'block'])->name('admin.manage.youth.block');
     Route::post('admin/manage/youth/unblock', [YouthController::class, 'unblock'])->name('admin.manage.youth.unblock');
